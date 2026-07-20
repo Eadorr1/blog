@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emir Küçük | Manga Koleksiyonum</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:italic@0,400;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream-bg': '#faf6f0',
+                        'card-bg': '#f5efe6',
+                        'ink-dark': '#241717',
+                        'premium-accent': '#b53f6b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf6f0;
+            color: #241717;
+        }
+        .serif { font-family: 'Instrument Serif', serif; }
+        html { scroll-behavior: smooth; }
+
+        .premium-border {
+            border: 1px solid #e8dfd3;
+            transition: all 0.3s ease;
+        }
+        .premium-border:hover {
+            border-color: #b53f6b;
+            box-shadow: 0 10px 30px rgba(181, 63, 107, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-100">
+
+    <!-- SABİT ÜST MENÜ (NAVBAR) -->
+    <nav class="sticky top-0 z-50 bg-cream-bg border-b border-[#e8dfd3] px-6 py-4 md:px-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            
+            <!-- Logo ve İsim Alanı -->
+            <div onclick="navigateTo('home')" class="flex items-center gap-3 cursor-pointer group select-none">
+                <div class="w-9 h-9 bg-card-bg rounded-lg overflow-hidden premium-border flex items-center justify-center shrink-0">
+                    <img src="logo1.jpg" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-xs font-bold text-premium-accent\'>EK</span>'">
+                </div>
+                <span class="serif text-3xl font-bold tracking-tight group-hover:text-premium-accent transition-colors">
+                    Emir Küçük
+                </span>
+            </div>
+
+            <!-- Butonlar -->
+            <div class="flex items-center gap-4">
+                <button onclick="scrollToBlogs()" class="px-5 py-2 text-xs font-bold uppercase tracking-widest border border-[#e8dfd3] bg-white hover:border-premium-accent rounded-full transition-all shadow-sm">
+                    Bloglarım
+                </button>
+                <button onclick="navigateTo('about')" class="px-5 py-2 text-xs font-bold uppercase tracking-widest border border-[#e8dfd3] bg-white hover:border-premium-accent rounded-full transition-all shadow-sm">
+                    Hakkımda
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ANA SAYFA GÖRÜNÜMÜ -->
+    <main id="view-home" class="view-section max-w-6xl mx-auto px-6 md:px-12 py-12 space-y-16">
+        
+        <!-- EN BÜYÜK ALAN: EN SON YAZILAN BLOG (ÖNE ÇIKAN) -->
+        <section class="w-full">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.4em] text-premium-accent block mb-4">ÖNE ÇIKAN YAZI</span>
+            <div id="featured-blog-container">
+                <!-- JS son yazıyı buraya basacak -->
+            </div>
+        </section>
+
+        <!-- SIRA SIRA BÜTÜN BLOGLARIN LİSTELENDİĞİ ALAN -->
+        <section id="all-blogs" class="pt-12 border-t border-[#e8dfd3]">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.4em] text-premium-accent block mb-8">TÜM BLOG YAZILARIM</span>
+            
+            <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Eski bloglar buraya sıralanacak -->
+            </div>
+        </section>
+    </main>
+
+    <!-- HAKKIMDA GÖRÜNÜMÜ -->
+    <section id="view-about" class="view-section hidden max-w-3xl mx-auto px-6 py-16 text-center">
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.4em] text-premium-accent block mb-4">KENDİMİ TANITIYORUM</span>
+        <h2 class="serif text-5xl md:text-6xl text-ink-dark mb-8">Merhaba, Ben Emir Küçük</h2>
+        <div class="bg-white premium-border rounded-3xl p-8 md:p-12 text-left shadow-sm space-y-6">
+            <p class="text-gray-600 font-light leading-relaxed text-base md:text-lg">
+                Merhaba, ben Emir Küçük!
+
+Asıl uzmanlık alanım ve bölümüm Ağ Sistemleri olsa da, yazılım dünyasına adım atmayı ve kendi fikirlerimi koda dönüştürmeyi çok eğlenceli buluyorum. Kodlama yolculuğumda henüz yeniyim ama her yeni adımla kendimi biraz daha geliştirmeye çalışıyorum.
+
+Kodlama dışındaki zamanlarımda tam bir oyun, anime ve koleksiyon tutkunuyum. En sevdiğim oyunlar döneme ve ruh halime göre Cyberpunk 2077, osu! ve League of Legends arasında gidip geliyor. Ayrıca çizgi dünyalarda kaybolmayı ve manga koleksiyonumu büyütmeyi çok seviyorum.
+
+Bu web sitesi benim ilk göz ağrım ve ilk projem. O yüzden gözünüze çarpan ufak tefek kusurlar veya eksikler olursa şimdiden affola! Zamanla hem kendimi hem de burayı geliştirmeye devam edeceğim. Gezindiğiniz için teşekkürler!
+            </p>
+        </div>
+        <button onclick="navigateTo('home')" class="mt-8 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-premium-accent transition-colors">
+            ← Ana Sayfaya Dön
+        </button>
+    </section>
+
+    <!-- TEKİL BLOG DETAY GÖRÜNÜMÜ -->
+    <section id="view-blog-detail" class="view-section hidden max-w-4xl mx-auto px-6 py-16">
+        <button onclick="navigateTo('home')" class="text-xs font-bold uppercase tracking-widest text-premium-accent hover:text-ink-dark transition-colors mb-6 block">
+            ← Tüm Yazılara Geri Dön
+        </button>
+        
+        <article class="bg-white premium-border rounded-3xl p-8 md:p-12 shadow-sm">
+            <div class="flex items-center gap-4 mb-4">
+                <span id="detail-date" class="text-xs font-mono text-gray-400"></span>
+                <span id="detail-category" class="px-3 py-1 bg-pink-50 text-premium-accent text-[10px] font-bold uppercase tracking-wider rounded-full"></span>
+            </div>
+            <h1 id="detail-title" class="serif text-4xl md:text-5xl tracking-tight mb-8 text-ink-dark"></h1>
+            <div id="detail-content" class="text-gray-700 font-light leading-relaxed text-base md:text-lg border-t border-gray-100 pt-8"></div>
+        </article>
+    </section>
+
+    <!-- DİNAMİK VERİ VE MOTOR -->
+    <script>
+        let blogData = [
+            {
+                id: 1,
+                title: "Bütün Zaman Boyunca Topladığım Manga Koleksiyonum",
+                date: "21 Temmuz 2026",
+                category: "Koleksiyon / Manga",
+                intro: "Bunlar benim bütün zaman boyunca topladığım mangalar. Hepsini kendi içlerinde kategorilere ayırdım: Sevdiklerim, aldığıma pişman olduklarım, devamını getiremediklerim ve sahip olmak istediğim mangalar olarak listeledim.",
+                content: `
+                    <p class="mb-8 font-normal text-gray-600 italic bg-cream-bg p-4 rounded-xl border border-[#e8dfd3]">
+                        "Bunlar benim bütün zaman boyunca topladığım mangalar. Hepsini kendi içlerinde kategorilere ayırdım: Sevdiklerim, aldığıma pişman olduklarım, devamını getiremediklerim ve sahip olmak istediğim mangalar olarak..."
+                    </p>
+
+                    <!-- 1. KATEGORİ -->
+                    <div class="mb-12">
+                        <h3 class="serif text-3xl text-premium-accent mb-6 border-b border-[#e8dfd3] pb-2">1. Sevdiğim Mangalar</h3>
+                        <div class="grid grid-cols-1 gap-6">
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga1.png.jpg" alt="Oyasumi PunPun" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga1.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Oyasumi PunPun <span class="text-xs font-mono text-gray-500">(1-2-3)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Çizimleri olsun hikayesi olsun çok güzel aşırı güzel yapılmış bir seri.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga2.png.webp" alt="Bleach" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga2.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Bleach <span class="text-xs font-mono text-gray-500">(1-2-3-4-5-6-7)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Tek kelime PEAK.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga3.png.jpg" alt="Gachiakuta" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga3.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Gachiakuta <span class="text-xs font-mono text-gray-500">(1-2-3-4-5-6)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Daha okumadım çok ama çizimleri çok detaylı duruyor hikayesi az boş geldi ama karakter dizaynları çok hoş duruyor.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga4.png.webp" alt="Fullmetal Alchemist" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga4.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Fullmetal Alchemist <span class="text-xs font-mono text-gray-500">(1-2-3-4-5)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Klasiklerden en iyisi ne kadar övsem azdır ya.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 2. KATEGORİ -->
+                    <div class="mb-12">
+                        <h3 class="serif text-3xl text-premium-accent mb-6 border-b border-[#e8dfd3] pb-2">2. Aldığıma Pişman Olduklarım</h3>
+                        <div class="grid grid-cols-1 gap-6">
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga5.png.jpg" alt="Bocchi The Rock" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga5.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Bocchi The Rock <span class="text-xs font-mono text-gray-500">(1)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Büyük heveslerle almıştım ancak hiç de güzel değildi çizimleri çok kötü ve çok garip diyalog yerleri vardı orijinal mangası ile alakası yok.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga31.png.jpg" alt="Girls Last Tour" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga6.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Girls' Last Tour <span class="text-xs font-mono text-gray-500">(1-2-5-6)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Bunu tam olarak pişman olduğum söylenmez ama yanlış aldım ben 1-2 sanmıştım ama değilmiş 5-6'ymış yoksa oldukça güzel seri.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 3. KATEGORİ -->
+                    <div class="mb-12">
+                        <h3 class="serif text-3xl text-premium-accent mb-6 border-b border-[#e8dfd3] pb-2">3. Devamını Getiremediklerim</h3>
+                        <div class="grid grid-cols-1 gap-6">
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga7.png.jpg" alt="Kobayashi-san" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga7.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Kobayashi-san <span class="text-xs font-mono text-gray-500">(1-2)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Sevdiğim seriler içinde ama sadece 1 ve 2. cildini bulabildim.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga8.png.jpg" alt="Ao Haru Ride" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga8.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Ao Haru Ride <span class="text-xs font-mono text-gray-500">(4-5-6-7)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">En sevdiğim seriler arasında en yüksekte olabilir bunu bana arkadaşım doğum günü hediyesi olarak aldı ama ilk ciltlerini bulamamış ben de bulamadım öyle kaldı biraz.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga4.png.webp" alt="Fullmetal Alchemist" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga9.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Fullmetal Alchemist <span class="text-xs font-mono text-gray-500">(1-2-4-5)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">5'ten sonrasını her yerde aradım sadece internette buldum o da baya pahalıya satılıyordu ben de umudumu kestim gibi oldu.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga31.png.jpg" alt="Girls Last Tour" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga10.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Girls' Last Tour <span class="text-xs font-mono text-gray-500">(Eksik Ciltler)</span></h4>
+                                    <p class="text-sm text-gray-600 mt-2">Fullmetal Alchemist ile aynı durum, 3-4. cildini bulamadım.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 4. KATEGORİ -->
+                    <div class="mb-6">
+                        <h3 class="serif text-3xl text-premium-accent mb-6 border-b border-[#e8dfd3] pb-2">4. İstediğim Mangalar</h3>
+                        <div class="grid grid-cols-1 gap-6">
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga9.png.jpg" alt="Vagabond" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga11.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Vagabond</h4>
+                                    <p class="text-sm text-gray-600 mt-2">İsterdim olabilecekse bütün serisini.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-4 items-start bg-cream-bg p-4 rounded-2xl border border-[#e8dfd3]">
+                                <img src="manga10.png.jpg" alt="Jojo" class="w-24 h-36 object-cover rounded-lg shrink-0" onerror="this.src='https://via.placeholder.com/150x225?text=manga12.png'">
+                                <div>
+                                    <h4 class="font-bold text-lg text-ink-dark">Jojo's Bizarre Adventure</h4>
+                                    <p class="text-sm text-gray-600 mt-2">Bütün serisi ne kadar da imkansız olsa da.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        function renderBlogs() {
+            const featuredContainer = document.getElementById('featured-blog-container');
+            const gridContainer = document.getElementById('blog-grid');
+            
+            const sortedBlogs = [...blogData].sort((a, b) => b.id - a.id);
+            if(sortedBlogs.length === 0) return;
+
+            // En son eklenen blog
+            const featured = sortedBlogs[0];
+            featuredContainer.innerHTML = `
+                <div onclick="navigateTo('detail', ${featured.id})" class="w-full bg-white premium-border rounded-3xl p-8 md:p-12 shadow-sm cursor-pointer group">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <span class="text-xs font-mono text-gray-400">${featured.date}</span>
+                        <span class="px-3 py-1 bg-pink-50 text-premium-accent text-[10px] font-bold uppercase tracking-wider rounded-full">${featured.category}</span>
+                    </div>
+                    <h2 class="serif text-4xl md:text-5xl tracking-tight group-hover:text-premium-accent transition-colors mb-6">${featured.title}</h2>
+                    <p class="text-gray-600 text-sm md:text-base font-light leading-relaxed max-w-3xl mb-6">${featured.intro}</p>
+                    <div class="text-xs font-bold uppercase tracking-wider text-premium-accent group-hover:translate-x-2 transition-transform inline-block">Koleksiyonu Ve Görselleri İncele →</div>
+                </div>
+            `;
+
+            // Diğer bloglar
+            gridContainer.innerHTML = '';
+            const remainingBlogs = sortedBlogs.slice(1);
+            remainingBlogs.forEach(blog => {
+                gridContainer.innerHTML += `
+                    <div onclick="navigateTo('detail', ${blog.id})" class="bg-white premium-border rounded-2xl p-6 shadow-sm cursor-pointer group">
+                        <span class="text-[10px] font-mono text-gray-400 block mb-3">${blog.date}</span>
+                        <h3 class="serif text-2xl md:text-3xl text-ink-dark mb-3 group-hover:text-premium-accent transition-colors">${blog.title}</h3>
+                        <p class="text-xs text-gray-500 font-light leading-relaxed mb-4 line-clamp-2">${blog.intro}</p>
+                        <span class="text-[10px] font-bold text-premium-accent uppercase tracking-wider">Oku →</span>
+                    </div>
+                `;
+            });
+        }
+
+        function navigateTo(viewName, blogId = null, isPopState = false) {
+            if (!isPopState) {
+                window.history.pushState({ view: viewName, id: blogId }, "", "");
+            }
+
+            document.querySelectorAll('.view-section').forEach(section => section.classList.add('hidden'));
+
+            if (viewName === 'home') {
+                document.getElementById('view-home').classList.remove('hidden');
+            } else if (viewName === 'about') {
+                document.getElementById('view-about').classList.remove('hidden');
+            } else if (viewName === 'detail' && blogId) {
+                const blog = blogData.find(b => b.id === parseInt(blogId));
+                if (blog) {
+                    document.getElementById('detail-title').innerText = blog.title;
+                    document.getElementById('detail-date').innerText = blog.date;
+                    document.getElementById('detail-category').innerText = blog.category;
+                    document.getElementById('detail-content').innerHTML = blog.content;
+                    document.getElementById('view-blog-detail').classList.remove('hidden');
+                }
+            }
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.view) {
+                navigateTo(event.state.view, event.state.id, true);
+            } else {
+                navigateTo('home', null, true);
+            }
+        });
+
+        window.onload = () => {
+            window.history.replaceState({ view: 'home', id: null }, "", "");
+            renderBlogs();
+        };
+
+        function scrollToBlogs() {
+            if (document.getElementById('view-home').classList.contains('hidden')) {
+                navigateTo('home');
+                setTimeout(() => {
+                    document.getElementById('all-blogs').scrollIntoView({ behavior: 'smooth' });
+                }, 150);
+            } else {
+                document.getElementById('all-blogs').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
